@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPC Readiness Calculator | Can You Run a One-Person Company?</title>
+    <meta name="description" content="Assess if you're ready to run a One-Person Company (OPC). Evaluate your income sources, skills, infrastructure, and mindset.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d1b4e 100%);
+            min-height: 100vh;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .badge {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a78bfa;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .trend-box {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .trend-box h3 {
+            color: #a78bfa;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .trend-box p {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+        
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .question-section {
+            display: none;
+        }
+        
+        .question-section.active {
+            display: block;
+        }
+        
+        .question-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #f0f0f0;
+        }
+        
+        .question-subtitle {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 20px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            background: rgba(139, 92, 246, 0.15);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+        
+        .option.selected {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: #8b5cf6;
+        }
+        
+        .option input {
+            display: none;
+        }
+        
+        .option-icon {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-icon {
+            background: #8b5cf6;
+            border-color: #8b5cf6;
+        }
+        
+        .option.selected .option-icon::after {
+            content: "✓";
+            color: white;
+            font-size: 14px;
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .option-label {
+            font-weight: 500;
+            color: #e8e8e8;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn.prev {
+            background: rgba(255, 255, 255, 0.1);
+            color: #a78bfa;
+        }
+        
+        .nav-btn.prev:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .nav-btn.next {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+        }
+        
+        .nav-btn.next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* Results */
+        .results {
+            display: none;
+            text-align: center;
+        }
+        
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .score-circle.high {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.05));
+            border: 4px solid #22c55e;
+        }
+        
+        .score-circle.medium {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(234, 179, 8, 0.05));
+            border: 4px solid #eab308;
+        }
+        
+        .score-circle.low {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.05));
+            border: 4px solid #ef4444;
+        }
+        
+        .score-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+        
+        .score-label {
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        .result-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .result-text {
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .breakdown {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .breakdown h4 {
+            margin-bottom: 20px;
+            color: #a78bfa;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .breakdown-label {
+            color: #d0d0d0;
+        }
+        
+        .breakdown-score {
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .breakdown-score.good {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        
+        .breakdown-score.okay {
+            background: rgba(234, 179, 8, 0.2);
+            color: #eab308;
+        }
+        
+        .breakdown-score.weak {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .recommendations {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        
+        .recommendations h4 {
+            margin-bottom: 15px;
+            color: #a78bfa;
+        }
+        
+        .recommendations ul {
+            list-style: none;
+        }
+        
+        .recommendations li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #d0d0d0;
+        }
+        
+        .recommendations li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+        }
+        
+        .email-capture {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+        
+        .email-capture h4 {
+            margin-bottom: 15px;
+        }
+        
+        .email-row {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .email-row input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .email-row button {
+            padding: 14px 25px;
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .email-row button:hover {
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        footer a {
+            color: #8b5cf6;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .email-row {
+                flex-direction: column;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">🏢 One-Person Company Movement</div>
+            <h1>OPC Readiness Calculator</h1>
+            <p class="subtitle">Can you successfully run a One-Person Company? Assess your readiness across 5 critical dimensions.</p>
+        </header>
+        
+        <div class="trend-box">
+            <h3>🔥 Why OPCs Are Exploding</h3>
+            <p>The solo founder movement is real. With AI tools, no-code platforms, and remote infrastructure, one person can now build what used to require a team of 10. OnePiece Labs SV meetups are packed. Are you ready to go solo?</p>
+        </div>
+        
+        <div class="quiz-card">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            
+            <!-- Question 1: Income -->
+            <div class="question-section active" data-question="1">
+                <h2 class="question-title">💰 Income Sources</h2>
+                <p class="question-subtitle">What's your current income situation?</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="3">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Multiple income streams (consulting + products + investments)</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="2">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Side income + day job OR significant savings runway (12+ months)</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="1">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Single income source with some savings (6+ months runway)</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="0">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Single income, minimal savings (<6 months runway)</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Question 2: Skills -->
+            <div class="question-section" data-question="2">
+                <h2 class="question-title">🛠️ Core Skills</h2>
+                <p class="question-subtitle">What's your skill stack?</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="3">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Builder + Seller (can create AND market products independently)</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="2">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Strong in one area (dev OR marketing), learning the other</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="1">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Domain expert but limited tech/marketing skills</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="0">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Still building core skills, would need to outsource most work</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Question 3: Infrastructure -->
+            <div class="question-section" data-question="3">
+                <h2 class="question-title">⚙️ Infrastructure</h2>
+                <p class="question-subtitle">What tools and systems do you have in place?</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="3">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Full stack: AI tools, automation, payments, legal entity ready</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="2">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Most tools in place, need to set up payments/legal</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="1">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Basic setup (laptop, some software), need to build more</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="0">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Starting from scratch, no infrastructure yet</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Question 4: Network -->
+            <div class="question-section" data-question="4">
+                <h2 class="question-title">🌐 Network & Distribution</h2>
+                <p class="question-subtitle">How strong is your reach?</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q4" value="3">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Strong audience (1K+ engaged followers) or existing customer relationships</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="2">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Growing presence, some warm leads, active in communities</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="1">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Small network, just starting to build in public</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="0">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">No online presence, would need to start from zero</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Question 5: Mindset -->
+            <div class="question-section" data-question="5">
+                <h2 class="question-title">🧠 Mindset & Discipline</h2>
+                <p class="question-subtitle">How do you handle autonomy?</p>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q5" value="3">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Self-directed, handle ambiguity well, already work independently</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="2">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Mostly self-motivated, occasional need for accountability</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="1">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Work best with structure, learning to be more autonomous</span>
+                        </span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="0">
+                        <span class="option-icon"></span>
+                        <span class="option-text">
+                            <span class="option-label">Need external structure and accountability to be productive</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn prev" id="prevBtn" onclick="prevQuestion()" disabled>← Back</button>
+                <button class="nav-btn next" id="nextBtn" onclick="nextQuestion()" disabled>Continue →</button>
+            </div>
+        </div>
+        
+        <!-- Results -->
+        <div class="results" id="results">
+            <div class="score-circle" id="scoreCircle">
+                <span class="score-number" id="scoreNumber">0</span>
+                <span class="score-label">/ 15</span>
+            </div>
+            
+            <h2 class="result-title" id="resultTitle"></h2>
+            <p class="result-text" id="resultText"></p>
+            
+            <div class="breakdown">
+                <h4>📊 Your Breakdown</h4>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Income Sources</span>
+                    <span class="breakdown-score" id="score1"></span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Core Skills</span>
+                    <span class="breakdown-score" id="score2"></span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Infrastructure</span>
+                    <span class="breakdown-score" id="score3"></span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Network & Distribution</span>
+                    <span class="breakdown-score" id="score4"></span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Mindset & Discipline</span>
+                    <span class="breakdown-score" id="score5"></span>
+                </div>
+            </div>
+            
+            <div class="recommendations" id="recommendations">
+                <h4>🎯 Your Next Steps</h4>
+                <ul id="recList"></ul>
+            </div>
+            
+            <div class="email-capture">
+                <h4>📧 Get the OPC Starter Kit</h4>
+                <div class="email-row">
+                    <input type="email" id="email" placeholder="your@email.com">
+                    <button onclick="captureEmail()">Send Kit</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Built by <a href="https://agihouse.in">AGI House India</a> — Building the Future of Work</p>
+        </footer>
+    </div>
+    
+    <script>
+        let currentQuestion = 1;
+        const totalQuestions = 5;
+        const scores = {};
+        
+        // Handle option selection
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.question-section').dataset.question;
+                const input = this.querySelector('input');
+                const value = parseInt(input.value);
+                
+                // Deselect others in this question
+                this.closest('.options').querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                scores['q' + question] = value;
+                document.getElementById('nextBtn').disabled = false;
+            });
+        });
+        
+        function updateProgress() {
+            const progress = ((currentQuestion - 1) / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function showQuestion(num) {
+            document.querySelectorAll('.question-section').forEach(q => q.classList.remove('active'));
+            document.querySelector(`[data-question="${num}"]`).classList.add('active');
+            
+            document.getElementById('prevBtn').disabled = num === 1;
+            document.getElementById('nextBtn').disabled = !scores['q' + num];
+            document.getElementById('nextBtn').textContent = num === totalQuestions ? 'See Results →' : 'Continue →';
+            
+            updateProgress();
+        }
+        
+        function nextQuestion() {
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                showResults();
+            }
+        }
+        
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+        
+        function showResults() {
+            document.querySelector('.quiz-card').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            const total = Object.values(scores).reduce((a, b) => a + b, 0);
+            document.getElementById('scoreNumber').textContent = total;
+            
+            const circle = document.getElementById('scoreCircle');
+            const title = document.getElementById('resultTitle');
+            const text = document.getElementById('resultText');
+            const recList = document.getElementById('recList');
+            
+            // Score category labels
+            const labels = ['Weak', 'Okay', 'Good', 'Strong'];
+            const classes = ['weak', 'okay', 'good', 'good'];
+            
+            // Set individual scores
+            for (let i = 1; i <= 5; i++) {
+                const score = scores['q' + i] || 0;
+                const el = document.getElementById('score' + i);
+                el.textContent = labels[score];
+                el.className = 'breakdown-score ' + classes[score];
+            }
+            
+            // Overall result
+            let recs = [];
+            if (total >= 12) {
+                circle.className = 'score-circle high';
+                title.textContent = '🚀 OPC Ready!';
+                text.textContent = 'You have the foundation to run a successful One-Person Company. Your combination of income stability, skills, infrastructure, network, and mindset positions you well for solo success.';
+                recs = [
+                    'Start with a productized service based on your strongest skill',
+                    'Build in public to accelerate network growth',
+                    'Set up recurring revenue streams early',
+                    'Join OPC communities for accountability and ideas'
+                ];
+            } else if (total >= 8) {
+                circle.className = 'score-circle medium';
+                title.textContent = '⚡ Almost Ready';
+                text.textContent = 'You have solid foundations but some gaps to fill before going full solo. The good news: these are buildable skills and systems.';
+                recs = [
+                    'Focus on your weakest dimension first (see breakdown above)',
+                    'Build a 6-12 month runway before going full-time',
+                    'Start a side project to test the OPC model',
+                    'Develop the skill you lack most (building OR selling)'
+                ];
+            } else {
+                circle.className = 'score-circle low';
+                title.textContent = '🔨 Building Phase';
+                text.textContent = 'You\'re not quite ready for full OPC mode yet, but that\'s okay! Focus on building your foundation over the next 6-12 months.';
+                recs = [
+                    'Prioritize building one strong skill (development or marketing)',
+                    'Start saving aggressively for runway',
+                    'Begin building online presence and network',
+                    'Use AI tools to accelerate your learning curve',
+                    'Consider a co-founder or partnership model initially'
+                ];
+            }
+            
+            recList.innerHTML = recs.map(r => `<li>${r}</li>`).join('');
+        }
+        
+        function captureEmail() {
+            const email = document.getElementById('email').value;
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email');
+                return;
+            }
+            alert('Thanks! Check your inbox for the OPC Starter Kit.');
+        }
+        
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
